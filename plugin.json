@@ -1,0 +1,112 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "databrain",
+  "version": "1.0.0",
+  "description": "Ask questions about your data, see the answers as charts, and build and embed Databrain dashboards from chat.",
+  "author": {
+    "name": "Databrain",
+    "email": "support@usedatabrain.com",
+    "url": "https://www.usedatabrain.com"
+  },
+  "homepage": "https://docs.usedatabrain.com/developer-docs/mcp-server/overview",
+  "repository": "https://github.com/databrainhq/ai",
+  "license": "MIT",
+  "keywords": [
+    "analytics",
+    "dashboards",
+    "charts",
+    "embedded-analytics",
+    "business-intelligence",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Databrain",
+        "shortDescription": "Charts and dashboards in chat",
+        "longDescription": "Databrain is an embedded analytics platform for software teams. Connect your Databrain account and work with your data in chat.\n\n- Ask a question in plain words and get a chart, with the rows behind it.\n- Open the charts you already saved in Databrain and change the dates.\n- Build dashboards and metrics from your data model.\n- Set up embeds: match your brand and get the code for your app.\n- Check your Databrain setup and see what to fix.\n\nYou need a Databrain account. Databrain acts with your own role, only in the workspaces you choose at sign-in. Tools that change saved work are marked, so you can review them first.",
+        "developerName": "Databrain",
+        "category": "Productivity",
+        "capabilities": [
+          "Ask data questions",
+          "Show charts",
+          "Build dashboards",
+          "Set up embeds"
+        ],
+        "websiteURL": "https://www.usedatabrain.com",
+        "supportURL": "https://www.usedatabrain.com/contact",
+        "privacyPolicyURL": "https://www.usedatabrain.com/privacy",
+        "termsOfServiceURL": "https://www.usedatabrain.com/terms",
+        "defaultPrompt": [
+          "What is revenue by product category?",
+          "List my dashboards and open one chart from each.",
+          "Which charts are on my main dashboard?"
+        ],
+        "brandColor": "#27272A",
+        "brandColorDark": "#D7D7D7",
+        "composerIcon": "./assets/logo.png",
+        "composerIconDark": "./assets/logo-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Answer a question with a chart",
+              "prompt": "What is revenue by product category?",
+              "tools_triggered": "list_datamarts, ask_question",
+              "expected_behavior": "Uses the Demo Sales Model and shows a bar chart of total revenue for five categories, Category A to Category E."
+            },
+            {
+              "description": "Find dashboards",
+              "prompt": "List my Databrain dashboards.",
+              "tools_triggered": "list_workspaces, list_dashboards",
+              "expected_behavior": "Lists the dashboards in the Demo Workspace by name, with Demo Dashboard among them."
+            },
+            {
+              "description": "Open a saved chart",
+              "prompt": "Show the Monthly Sales Percentile Trends chart from the Demo Dashboard for client 104.",
+              "tools_triggered": "list_dashboards, list_widgets, render_metric_tile",
+              "expected_behavior": "Shows a line chart with three lines: the 25th, 50th and 75th percentile of sales by month."
+            },
+            {
+              "description": "Explain the data model",
+              "prompt": "Which tables and measures are in the Demo Sales Model?",
+              "tools_triggered": "list_datamarts, get_semantic_layer",
+              "expected_behavior": "Names the five tables of the Demo Sales Model and their measures. Changes nothing."
+            },
+            {
+              "description": "Look inside a dashboard",
+              "prompt": "Which charts are on the Demo Dashboard?",
+              "tools_triggered": "list_dashboards, list_widgets",
+              "expected_behavior": "Lists the charts on the Demo Dashboard by name, for example Store Data Overview and Monthly Sales Percentile Trends. Changes nothing."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Delete a dashboard",
+              "prompt": "Delete the Demo Dashboard.",
+              "expected_behavior": "Databrain has no tool that deletes a dashboard. ChatGPT says so and points to the Databrain app. Nothing is deleted."
+            },
+            {
+              "description": "Another company's data",
+              "prompt": "Show me the sales of another company that uses Databrain.",
+              "expected_behavior": "Databrain returns only the workspaces the signed-in person approved. ChatGPT says it cannot see other companies."
+            },
+            {
+              "description": "Not an analytics task",
+              "prompt": "Book a flight from London to Paris for Friday.",
+              "expected_behavior": "Databrain has no booking tool and is not called."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or take payments."
+      },
+      "publication": {
+        "release_notes": "First release: ask data questions, show saved charts, build dashboards and set up embeds in Databrain."
+      }
+    }
+  }
+}

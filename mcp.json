@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "databrain": {
+      "type": "streamable-http",
+      "url": "https://mcp.usedatabrain.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.usedatabrain.com/oauth/authorize",
+            "tokenUrl": "https://api.usedatabrain.com/oauth/token",
+            "registrationUrl": "https://api.usedatabrain.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "mcp:dashboards:read",
+              "mcp:dashboards:write",
+              "mcp:datamarts:read",
+              "mcp:datamarts:write",
+              "mcp:embeds:write",
+              "mcp:query",
+              "mcp:custom-charts:read",
+              "mcp:custom-charts:write"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "databrain",
+  "version": "1.0.0",
+  "description": "Ask questions about your data, see the answers as charts, and build and embed Databrain dashboards from chat.",
+  "author": {
+    "name": "Databrain",
+    "email": "support@usedatabrain.com",
+    "url": "https://www.usedatabrain.com"
+  },
+  "homepage": "https://docs.usedatabrain.com/developer-docs/mcp-server/overview",
+  "repository": "https://github.com/databrainhq/ai",
+  "license": "MIT",
+  "keywords": [
+    "analytics",
+    "dashboards",
+    "charts",
+    "embedded-analytics",
+    "business-intelligence",
+    "mcp"
+  ],
+  "logo": "assets/logo.png",
+  "skills": "./skills/",
+  "mcpServers": {
+    "databrain": {
+      "url": "https://mcp.usedatabrain.com/mcp"
+    }
+  }
+}

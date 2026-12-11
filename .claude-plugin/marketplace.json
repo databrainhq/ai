@@ -1,0 +1,17 @@
+{
+  "name": "databrain",
+  "owner": {
+    "name": "Databrain",
+    "email": "support@usedatabrain.com"
+  },
+  "metadata": {
+    "description": "Databrain for AI apps"
+  },
+  "plugins": [
+    {
+      "name": "databrain",
+      "description": "Ask questions about your data, see the answers as charts, and build and embed Databrain dashboards from chat.",
+      "source": "./"
+    }
+  ]
+}
