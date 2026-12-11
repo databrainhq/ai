@@ -1,6 +1,6 @@
 ---
 name: audit-databrain
-description: Use when a Databrain customer asks "is our Databrain set up right", "audit our embed", "why do our users see errors", "where are we today and where should we be", or before an upgrade or a plugin change. Runs the platform audit, explains each finding in plain words, and fixes what it can with the user's approval.
+description: Use when someone asks for a full check of a Databrain setup, like "audit our Databrain", "is our Databrain set up right", "run the platform audit", "where are we today and where should we be".
 ---
 
 # Audit a Databrain setup

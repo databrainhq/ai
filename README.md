@@ -20,6 +20,17 @@ You need a [Databrain](https://www.usedatabrain.com) account. You sign in once i
 | **VS Code** | `code --add-mcp '{"name":"databrain","type":"http","url":"https://mcp.usedatabrain.com/mcp"}'` |
 | **Self-hosted Databrain** | Use the local server: [set up your AI app](https://docs.usedatabrain.com/developer-docs/mcp-server/client-setup). |
 
+## Start here
+
+Two guided routes. Each one asks how you work today, checks your setup, shows the worst problem first, and fixes only what you approve.
+
+| You use Databrain | Say this | Skill |
+|---|---|---|
+| **With your own team** | "Clean up our Databrain. The dashboards are a mess." | [databrain-internal](skills/databrain-internal/SKILL.md) |
+| **Inside your product, for your customers** | "Check our Databrain embed and fix what is wrong." | [databrain-embedded](skills/databrain-embedded/SKILL.md) |
+
+Nothing set up yet? Say "Set up Databrain for our team" or "Embed Databrain in our app". The same routes start from zero.
+
 ## Try it
 
 - "What is revenue by product category?"
@@ -31,6 +42,8 @@ You need a [Databrain](https://www.usedatabrain.com) account. You sign in once i
 
 | Skill | What it helps with |
 |---|---|
+| [databrain-internal](skills/databrain-internal/SKILL.md) | Databrain for your own team: set up, clean up, fix |
+| [databrain-embedded](skills/databrain-embedded/SKILL.md) | Databrain inside your product: set up, clean up, fix |
 | [setup-databrain](skills/setup-databrain/SKILL.md) | Set up Databrain for the first time |
 | [audit-databrain](skills/audit-databrain/SKILL.md) | Find and fix problems in a setup |
 | [author-dashboard](skills/author-dashboard/SKILL.md) | Build a dashboard from a datamart |

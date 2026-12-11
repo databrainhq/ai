@@ -1,6 +1,6 @@
 ---
 name: setup-databrain
-description: Use when someone starts with Databrain or asks "how should we set up Databrain", "set up embedding for our app", "is our setup the way Databrain wants it", or "bring our setup up to the right shape". Interviews in plain questions, gives the recommended blueprint from the Databrain rulebook, builds it step by step with the user's approval at each write (new users) or compares and fixes (existing users), and ends with a clean audit.
+description: Use when someone starts with Databrain and wants a plan for a first setup, or asks "how should we set up Databrain", "what is the recommended setup", or "does Databrain have a blueprint".
 ---
 
 # Set up Databrain the way it is meant to be used
